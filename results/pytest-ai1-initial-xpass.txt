@@ -1,0 +1,43 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\User\Documents\lab13-autogen\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\User\Documents\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collecting ... collected 27 items
+
+tests_ai1/test_calc_ai1.py::test_letter_grade_boundaries[0-F] PASSED     [  3%]
+tests_ai1/test_calc_ai1.py::test_letter_grade_boundaries[59.99-F] PASSED [  7%]
+tests_ai1/test_calc_ai1.py::test_letter_grade_boundaries[60-D] PASSED    [ 11%]
+tests_ai1/test_calc_ai1.py::test_letter_grade_boundaries[70-C] PASSED    [ 14%]
+tests_ai1/test_calc_ai1.py::test_letter_grade_boundaries[80-B] PASSED    [ 18%]
+tests_ai1/test_calc_ai1.py::test_letter_grade_boundaries[90-A] PASSED    [ 22%]
+tests_ai1/test_calc_ai1.py::test_letter_grade_boundaries[100-A] PASSED   [ 25%]
+tests_ai1/test_calc_ai1.py::test_letter_grade_rejects_out_of_range[-1] PASSED [ 29%]
+tests_ai1/test_calc_ai1.py::test_letter_grade_rejects_out_of_range[101] PASSED [ 33%]
+tests_ai1/test_calc_ai1.py::test_gpa_calculates_average PASSED           [ 37%]
+tests_ai1/test_calc_ai1.py::test_gpa_rejects_empty_list PASSED           [ 40%]
+tests_ai1/test_calc_ai1.py::test_scholarship_levels[3.8-15-100] PASSED   [ 44%]
+tests_ai1/test_calc_ai1.py::test_scholarship_levels[3.4-12-70] PASSED    [ 48%]
+tests_ai1/test_calc_ai1.py::test_scholarship_levels[3.0-10-50] PASSED    [ 51%]
+tests_ai1/test_calc_ai1.py::test_scholarship_levels[2.9-15-0] PASSED     [ 55%]
+tests_ai1/test_calc_ai1.py::test_scholarship_is_zero_when_there_is_violation PASSED [ 59%]
+tests_ai1/test_calc_ai1.py::test_scholarship_rejects_invalid_inputs[-1-15] PASSED [ 62%]
+tests_ai1/test_calc_ai1.py::test_scholarship_rejects_invalid_inputs[4.1-15] PASSED [ 66%]
+tests_ai1/test_calc_ai1.py::test_scholarship_rejects_invalid_inputs[3.5--1] PASSED [ 70%]
+tests_ai1/test_calc_ai1.py::test_total_score_calculates_valid_inputs PASSED [ 74%]
+tests_ai1/test_calc_ai1.py::test_total_score_rejects_invalid_inputs[args0] PASSED [ 77%]
+tests_ai1/test_calc_ai1.py::test_total_score_rejects_invalid_inputs[args1] PASSED [ 81%]
+tests_ai1/test_calc_ai1.py::test_total_score_rejects_invalid_inputs[args2] PASSED [ 85%]
+tests_ai1/test_calc_ai1.py::test_total_score_rejects_invalid_inputs[args3] PASSED [ 88%]
+tests_ai1/test_calc_ai1.py::test_total_score_rejects_invalid_inputs[args4] PASSED [ 92%]
+tests_ai1/test_calc_ai1.py::test_total_score_rejects_invalid_inputs[args5] PASSED [ 96%]
+tests_ai1/test_calc_ai1.py::test_total_score_rejects_lab_above_40 FAILED [100%]
+
+================================== FAILURES ===================================
+____________________ test_total_score_rejects_lab_above_40 ____________________
+[XPASS(strict)] \u0421\u043f\u0435\u0446\u0438\u0444\u0438\u043a\u0430\u0446\u0438\u0439\u043d \u0434\u0430\u0433\u0443\u0443 lab 40-\u04e9\u04e9\u0441 \u0438\u0445 \u0431\u043e\u043b ValueError \u0433\u0430\u0440\u0430\u0445 \u0451\u0441\u0442\u043e\u0439
+=========================== short test summary info ===========================
+FAILED tests_ai1/test_calc_ai1.py::test_total_score_rejects_lab_above_40
+======================== 1 failed, 26 passed in 0.66s =========================
