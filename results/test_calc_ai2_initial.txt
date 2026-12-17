@@ -1,0 +1,296 @@
+"""
+Pytest test suite for calc.py (Lab 13).
+
+The expected values below come from the SPECIFICATION in the calc.py module
+docstring, NOT from reading the implementation. If the implementation
+disagrees with the docstring, the test is expected to FAIL, which is how
+the suite exposes bugs.
+
+Run with:  pytest test_calc_ai2.py -v
+"""
+import itertools
+
+import pytest
+
+from calc import gpa, letter_grade, scholarship, total_score
+
+
+# ---------------------------------------------------------------------------
+# 1. letter_grade
+#    Spec: 90-100 -> A, 80-89.99 -> B, 70-79.99 -> C, 60-69.99 -> D,
+#          0-59.99 -> F; outside 0-100 -> ValueError.
+# ---------------------------------------------------------------------------
+
+# Normal cases: a typical value inside every grade band.
+@pytest.mark.parametrize(
+    "score, expected",
+    [(95, "A"), (85, "B"), (75, "C"), (65, "D"), (30, "F")],
+)
+def test_letter_grade_normal(score, expected):
+    assert letter_grade(score) == expected
+
+
+# Boundary values: exactly on and just below each cut-off, plus the ends of
+# the valid range (0 and 100).
+@pytest.mark.parametrize(
+    "score, expected",
+    [
+        (100, "A"), (90, "A"),
+        (89.99, "B"), (80, "B"),
+        (79.99, "C"), (70, "C"),
+        (69.99, "D"), (60, "D"),
+        (59.99, "F"), (0, "F"),
+    ],
+)
+def test_letter_grade_boundaries(score, expected):
+    assert letter_grade(score) == expected
+
+
+# Invalid inputs: anything outside 0-100 must raise ValueError.
+@pytest.mark.parametrize("score", [-0.01, -1, -100, 100.01, 101, 1000])
+def test_letter_grade_out_of_range_raises(score):
+    with pytest.raises(ValueError):
+        letter_grade(score)
+
+
+# Edge cases: ints and floats are both accepted and give the same answer.
+def test_letter_grade_int_and_float_equivalent():
+    assert letter_grade(90) == letter_grade(90.0) == "A"
+    assert letter_grade(0) == letter_grade(0.0) == "F"
+
+
+# ---------------------------------------------------------------------------
+# 2. gpa
+#    Spec: mean of grade points (A=4, B=3, C=2, D=1, F=0);
+#          empty list -> ValueError.
+# ---------------------------------------------------------------------------
+
+# Normal cases: single grade of each letter maps to its grade point.
+@pytest.mark.parametrize(
+    "scores, expected",
+    [([95], 4.0), ([85], 3.0), ([75], 2.0), ([65], 1.0), ([10], 0.0)],
+)
+def test_gpa_single_grade(scores, expected):
+    assert gpa(scores) == pytest.approx(expected)
+
+
+# Normal cases: averaging several grades (the mean is of GRADE POINTS,
+# not of raw scores).
+@pytest.mark.parametrize(
+    "scores, expected",
+    [
+        ([95, 85], 3.5),                  # (4+3)/2
+        ([95, 85, 75, 65, 55], 2.0),      # (4+3+2+1+0)/5
+        ([90, 90, 90], 4.0),
+        ([59.99, 59.99], 0.0),
+        ([95, 95, 10], 8 / 3),            # (4+4+0)/3, non-terminating
+    ],
+)
+def test_gpa_multiple_grades(scores, expected):
+    assert gpa(scores) == pytest.approx(expected)
+
+
+# Boundary values: scores right at band edges give the correct points.
+@pytest.mark.parametrize(
+    "scores, expected",
+    [([89.99], 3.0), ([90], 4.0), ([79.99], 2.0), ([60], 1.0), ([0], 0.0), ([100], 4.0)],
+)
+def test_gpa_boundary_scores(scores, expected):
+    assert gpa(scores) == pytest.approx(expected)
+
+
+# Invalid inputs: empty collection -> ValueError.
+@pytest.mark.parametrize("empty", [[], ()])
+def test_gpa_empty_raises(empty):
+    with pytest.raises(ValueError):
+        gpa(empty)
+
+
+# Invalid inputs: one invalid score among valid ones must raise ValueError
+# (the whole calculation is rejected).
+@pytest.mark.parametrize("bad", [-1, 100.5, 101])
+def test_gpa_invalid_score_in_list_raises(bad):
+    with pytest.raises(ValueError):
+        gpa([95, bad, 85])
+
+
+# Edge cases: result stays within 0-4, and tuples work like lists.
+def test_gpa_result_always_between_0_and_4():
+    for scores in ([0], [100], [0, 100], [59.99, 60, 89.99, 90]):
+        assert 0 <= gpa(scores) <= 4
+
+
+def test_gpa_accepts_tuple():
+    assert gpa((95, 85)) == pytest.approx(3.5)
+
+
+# ---------------------------------------------------------------------------
+# 3. scholarship
+#    Spec: violation -> 0; gpa>=3.8 and credits>=15 -> 100;
+#          gpa>=3.4 and credits>=12 -> 70; gpa>=3.0 -> 50; else 0.
+#          gpa outside 0-4 or credits < 0 -> ValueError.
+# ---------------------------------------------------------------------------
+
+# Normal cases: one typical input per tier.
+@pytest.mark.parametrize(
+    "gpa_val, credits, expected",
+    [(3.9, 18, 100), (3.5, 14, 70), (3.2, 10, 50), (2.0, 15, 0)],
+)
+def test_scholarship_normal_tiers(gpa_val, credits, expected):
+    assert scholarship(gpa_val, credits, False) == expected
+
+
+# Boundary values: exactly on and just below each GPA / credit threshold.
+@pytest.mark.parametrize(
+    "gpa_val, credits, expected",
+    [
+        # 100% tier edge
+        (3.8, 15, 100),
+        (3.8, 14, 70),       # credits one short -> falls to 70% tier
+        (3.79, 15, 70),      # gpa just short  -> falls to 70% tier
+        # 70% tier edge
+        (3.4, 12, 70),
+        (3.4, 11, 50),       # credits one short -> falls to 50% tier
+        (3.39, 12, 50),      # gpa just short  -> falls to 50% tier
+        # 50% tier edge (no credit requirement)
+        (3.0, 0, 50),
+        (2.99, 20, 0),       # just below 3.0 -> nothing, even with many credits
+        # Extremes of the valid range
+        (0, 0, 0),
+        (4, 15, 100),
+        (4, 1000, 100),
+    ],
+)
+def test_scholarship_boundaries(gpa_val, credits, expected):
+    assert scholarship(gpa_val, credits, False) == expected
+
+
+# Violation always wins, whatever the GPA and credits are.
+@pytest.mark.parametrize(
+    "gpa_val, credits",
+    [(4.0, 30), (3.8, 15), (3.4, 12), (3.0, 0), (0, 0)],
+)
+def test_scholarship_violation_gives_zero(gpa_val, credits):
+    assert scholarship(gpa_val, credits, True) == 0
+
+
+# Invalid inputs: gpa outside 0-4 or negative credits -> ValueError,
+# with and without a violation (validation is part of the contract).
+@pytest.mark.parametrize(
+    "gpa_val, credits",
+    [(-0.01, 12), (4.01, 12), (-1, 0), (5, 20), (3.5, -1), (3.5, -100)],
+)
+@pytest.mark.parametrize("violation", [False, True])
+def test_scholarship_invalid_input_raises(gpa_val, credits, violation):
+    with pytest.raises(ValueError):
+        scholarship(gpa_val, credits, violation)
+
+
+# Edge case: the only possible results are 0, 50, 70 or 100.
+def test_scholarship_only_returns_valid_amounts():
+    for g, c, v in itertools.product([0, 2.99, 3.0, 3.4, 3.8, 4], [0, 11, 12, 15], [False, True]):
+        assert scholarship(g, c, v) in {0, 50, 70, 100}
+
+
+# ---------------------------------------------------------------------------
+# 4. total_score
+#    Spec: attendance 0-10, lab 0-40, each quiz 0-10, exam 0-30;
+#          out of range -> ValueError; result is ALWAYS within 0-100.
+# ---------------------------------------------------------------------------
+
+# Normal cases: the result is the sum of the five components.
+@pytest.mark.parametrize(
+    "args, expected",
+    [
+        ((8, 30, 7, 9, 25), 79),
+        ((5, 20, 5, 5, 15), 50),
+        ((10, 40, 10, 10, 30), 100),
+        ((0, 0, 0, 0, 0), 0),
+    ],
+)
+def test_total_score_normal(args, expected):
+    assert total_score(*args) == expected
+
+
+# Boundary values: each component exactly at its minimum and maximum is valid.
+@pytest.mark.parametrize(
+    "args, expected",
+    [
+        ((10, 0, 0, 0, 0), 10),
+        ((0, 40, 0, 0, 0), 40),
+        ((0, 0, 10, 0, 0), 10),
+        ((0, 0, 0, 10, 0), 10),
+        ((0, 0, 0, 0, 30), 30),
+        ((0, 0, 0, 0, 0), 0),
+    ],
+)
+def test_total_score_component_boundaries_valid(args, expected):
+    assert total_score(*args) == expected
+
+
+# Invalid inputs: each component just ABOVE its maximum raises ValueError.
+# All other arguments are valid, so each case isolates exactly one component.
+@pytest.mark.parametrize(
+    "args",
+    [
+        pytest.param((10.01, 20, 5, 5, 15), id="attendance_above_10"),
+        pytest.param((5, 40.01, 5, 5, 15), id="lab_above_40_by_0.01"),
+        pytest.param((5, 20, 10.01, 5, 15), id="quiz1_above_10"),
+        pytest.param((5, 20, 5, 10.01, 15), id="quiz2_above_10"),
+        pytest.param((5, 20, 5, 5, 30.01), id="exam_above_30"),
+    ],
+)
+def test_total_score_above_max_raises(args):
+    with pytest.raises(ValueError):
+        total_score(*args)
+
+
+# Invalid inputs: each component just BELOW its minimum raises ValueError.
+@pytest.mark.parametrize(
+    "args",
+    [
+        pytest.param((-1, 20, 5, 5, 15), id="attendance_negative"),
+        pytest.param((5, -1, 5, 5, 15), id="lab_negative"),
+        pytest.param((5, 20, -1, 5, 15), id="quiz1_negative"),
+        pytest.param((5, 20, 5, -1, 15), id="quiz2_negative"),
+        pytest.param((5, 20, 5, 5, -1), id="exam_negative"),
+    ],
+)
+def test_total_score_below_min_raises(args):
+    with pytest.raises(ValueError):
+        total_score(*args)
+
+
+# REQUIRED ISOLATED TEST: lab=41 with every other argument valid.
+# Spec says lab must be 0-40, so this must raise ValueError.
+def test_total_score_lab_41_raises_value_error():
+    with pytest.raises(ValueError):
+        total_score(10, 41, 10, 10, 30)
+
+
+# Extra lab checks around the specified limit (the spec says 40, not 50).
+@pytest.mark.parametrize("lab", [40.5, 45, 50])
+def test_total_score_lab_over_spec_limit_raises(lab):
+    with pytest.raises(ValueError):
+        total_score(5, lab, 5, 5, 15)
+
+
+# Edge case / invariant: for EVERY combination of min and max values of the
+# five components, the call either returns a value in 0-100 or raises
+# ValueError. It must never return a number outside 0-100.
+_LIMITS = [(0, 10), (0, 40), (0, 10), (0, 10), (0, 30)]
+
+
+@pytest.mark.parametrize("args", list(itertools.product(*_LIMITS)))
+def test_total_score_result_always_between_0_and_100(args):
+    assert 0 <= total_score(*args) <= 100
+
+
+# Edge case: results with all-valid inputs never exceed 100 even when
+# the lab value is pushed beyond the spec (it should be rejected, not summed).
+def test_total_score_never_exceeds_100():
+    try:
+        result = total_score(10, 50, 10, 10, 30)
+    except ValueError:
+        return  # correct behavior per spec
+    assert result <= 100, f"total_score returned {result}, which is above 100"

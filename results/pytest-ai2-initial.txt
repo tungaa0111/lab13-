@@ -1,0 +1,227 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0 -- C:\Users\User\Documents\lab13-autogen\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+hypothesis profile 'default'
+rootdir: C:\Users\User\Documents\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collecting ... collected 135 items
+
+tests_ai2/test_calc_ai2.py::test_letter_grade_normal[95-A] PASSED        [  0%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_normal[85-B] PASSED        [  1%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_normal[75-C] PASSED        [  2%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_normal[65-D] PASSED        [  2%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_normal[30-F] PASSED        [  3%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[100-A] PASSED   [  4%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[90-A] PASSED    [  5%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[89.99-B] PASSED [  5%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[80-B] PASSED    [  6%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[79.99-C] PASSED [  7%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[70-C] PASSED    [  8%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[69.99-D] PASSED [  8%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[60-D] PASSED    [  9%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[59.99-F] PASSED [ 10%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_boundaries[0-F] PASSED     [ 11%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_out_of_range_raises[-0.01] PASSED [ 11%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_out_of_range_raises[-1] PASSED [ 12%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_out_of_range_raises[-100] PASSED [ 13%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_out_of_range_raises[100.01] PASSED [ 14%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_out_of_range_raises[101] PASSED [ 14%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_out_of_range_raises[1000] PASSED [ 15%]
+tests_ai2/test_calc_ai2.py::test_letter_grade_int_and_float_equivalent PASSED [ 16%]
+tests_ai2/test_calc_ai2.py::test_gpa_single_grade[scores0-4.0] PASSED    [ 17%]
+tests_ai2/test_calc_ai2.py::test_gpa_single_grade[scores1-3.0] PASSED    [ 17%]
+tests_ai2/test_calc_ai2.py::test_gpa_single_grade[scores2-2.0] PASSED    [ 18%]
+tests_ai2/test_calc_ai2.py::test_gpa_single_grade[scores3-1.0] PASSED    [ 19%]
+tests_ai2/test_calc_ai2.py::test_gpa_single_grade[scores4-0.0] PASSED    [ 20%]
+tests_ai2/test_calc_ai2.py::test_gpa_multiple_grades[scores0-3.5] PASSED [ 20%]
+tests_ai2/test_calc_ai2.py::test_gpa_multiple_grades[scores1-2.0] PASSED [ 21%]
+tests_ai2/test_calc_ai2.py::test_gpa_multiple_grades[scores2-4.0] PASSED [ 22%]
+tests_ai2/test_calc_ai2.py::test_gpa_multiple_grades[scores3-0.0] PASSED [ 22%]
+tests_ai2/test_calc_ai2.py::test_gpa_multiple_grades[scores4-2.6666666666666665] PASSED [ 23%]
+tests_ai2/test_calc_ai2.py::test_gpa_boundary_scores[scores0-3.0] PASSED [ 24%]
+tests_ai2/test_calc_ai2.py::test_gpa_boundary_scores[scores1-4.0] PASSED [ 25%]
+tests_ai2/test_calc_ai2.py::test_gpa_boundary_scores[scores2-2.0] PASSED [ 25%]
+tests_ai2/test_calc_ai2.py::test_gpa_boundary_scores[scores3-1.0] PASSED [ 26%]
+tests_ai2/test_calc_ai2.py::test_gpa_boundary_scores[scores4-0.0] PASSED [ 27%]
+tests_ai2/test_calc_ai2.py::test_gpa_boundary_scores[scores5-4.0] PASSED [ 28%]
+tests_ai2/test_calc_ai2.py::test_gpa_empty_raises[empty0] PASSED         [ 28%]
+tests_ai2/test_calc_ai2.py::test_gpa_empty_raises[empty1] PASSED         [ 29%]
+tests_ai2/test_calc_ai2.py::test_gpa_invalid_score_in_list_raises[-1] PASSED [ 30%]
+tests_ai2/test_calc_ai2.py::test_gpa_invalid_score_in_list_raises[100.5] PASSED [ 31%]
+tests_ai2/test_calc_ai2.py::test_gpa_invalid_score_in_list_raises[101] PASSED [ 31%]
+tests_ai2/test_calc_ai2.py::test_gpa_result_always_between_0_and_4 PASSED [ 32%]
+tests_ai2/test_calc_ai2.py::test_gpa_accepts_tuple PASSED                [ 33%]
+tests_ai2/test_calc_ai2.py::test_scholarship_normal_tiers[3.9-18-100] PASSED [ 34%]
+tests_ai2/test_calc_ai2.py::test_scholarship_normal_tiers[3.5-14-70] PASSED [ 34%]
+tests_ai2/test_calc_ai2.py::test_scholarship_normal_tiers[3.2-10-50] PASSED [ 35%]
+tests_ai2/test_calc_ai2.py::test_scholarship_normal_tiers[2.0-15-0] PASSED [ 36%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[3.8-15-100] PASSED [ 37%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[3.8-14-70] PASSED [ 37%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[3.79-15-70] PASSED [ 38%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[3.4-12-70] PASSED [ 39%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[3.4-11-50] PASSED [ 40%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[3.39-12-50] PASSED [ 40%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[3.0-0-50] PASSED [ 41%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[2.99-20-0] PASSED [ 42%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[0-0-0] PASSED    [ 42%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[4-15-100] PASSED [ 43%]
+tests_ai2/test_calc_ai2.py::test_scholarship_boundaries[4-1000-100] PASSED [ 44%]
+tests_ai2/test_calc_ai2.py::test_scholarship_violation_gives_zero[4.0-30] PASSED [ 45%]
+tests_ai2/test_calc_ai2.py::test_scholarship_violation_gives_zero[3.8-15] PASSED [ 45%]
+tests_ai2/test_calc_ai2.py::test_scholarship_violation_gives_zero[3.4-12] PASSED [ 46%]
+tests_ai2/test_calc_ai2.py::test_scholarship_violation_gives_zero[3.0-0] PASSED [ 47%]
+tests_ai2/test_calc_ai2.py::test_scholarship_violation_gives_zero[0-0] PASSED [ 48%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[False--0.01-12] PASSED [ 48%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[False-4.01-12] PASSED [ 49%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[False--1-0] PASSED [ 50%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[False-5-20] PASSED [ 51%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[False-3.5--1] PASSED [ 51%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[False-3.5--100] PASSED [ 52%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[True--0.01-12] PASSED [ 53%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[True-4.01-12] PASSED [ 54%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[True--1-0] PASSED [ 54%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[True-5-20] PASSED [ 55%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[True-3.5--1] PASSED [ 56%]
+tests_ai2/test_calc_ai2.py::test_scholarship_invalid_input_raises[True-3.5--100] PASSED [ 57%]
+tests_ai2/test_calc_ai2.py::test_scholarship_only_returns_valid_amounts PASSED [ 57%]
+tests_ai2/test_calc_ai2.py::test_total_score_normal[args0-79] PASSED     [ 58%]
+tests_ai2/test_calc_ai2.py::test_total_score_normal[args1-50] PASSED     [ 59%]
+tests_ai2/test_calc_ai2.py::test_total_score_normal[args2-100] PASSED    [ 60%]
+tests_ai2/test_calc_ai2.py::test_total_score_normal[args3-0] PASSED      [ 60%]
+tests_ai2/test_calc_ai2.py::test_total_score_component_boundaries_valid[args0-10] PASSED [ 61%]
+tests_ai2/test_calc_ai2.py::test_total_score_component_boundaries_valid[args1-40] PASSED [ 62%]
+tests_ai2/test_calc_ai2.py::test_total_score_component_boundaries_valid[args2-10] PASSED [ 62%]
+tests_ai2/test_calc_ai2.py::test_total_score_component_boundaries_valid[args3-10] PASSED [ 63%]
+tests_ai2/test_calc_ai2.py::test_total_score_component_boundaries_valid[args4-30] PASSED [ 64%]
+tests_ai2/test_calc_ai2.py::test_total_score_component_boundaries_valid[args5-0] PASSED [ 65%]
+tests_ai2/test_calc_ai2.py::test_total_score_above_max_raises[attendance_above_10] PASSED [ 65%]
+tests_ai2/test_calc_ai2.py::test_total_score_above_max_raises[lab_above_40_by_0.01] FAILED [ 66%]
+tests_ai2/test_calc_ai2.py::test_total_score_above_max_raises[quiz1_above_10] PASSED [ 67%]
+tests_ai2/test_calc_ai2.py::test_total_score_above_max_raises[quiz2_above_10] PASSED [ 68%]
+tests_ai2/test_calc_ai2.py::test_total_score_above_max_raises[exam_above_30] PASSED [ 68%]
+tests_ai2/test_calc_ai2.py::test_total_score_below_min_raises[attendance_negative] PASSED [ 69%]
+tests_ai2/test_calc_ai2.py::test_total_score_below_min_raises[lab_negative] PASSED [ 70%]
+tests_ai2/test_calc_ai2.py::test_total_score_below_min_raises[quiz1_negative] PASSED [ 71%]
+tests_ai2/test_calc_ai2.py::test_total_score_below_min_raises[quiz2_negative] PASSED [ 71%]
+tests_ai2/test_calc_ai2.py::test_total_score_below_min_raises[exam_negative] PASSED [ 72%]
+tests_ai2/test_calc_ai2.py::test_total_score_lab_41_raises_value_error FAILED [ 73%]
+tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[40.5] FAILED [ 74%]
+tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[45] FAILED [ 74%]
+tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[50] FAILED [ 75%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args0] PASSED [ 76%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args1] PASSED [ 77%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args2] PASSED [ 77%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args3] PASSED [ 78%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args4] PASSED [ 79%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args5] PASSED [ 80%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args6] PASSED [ 80%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args7] PASSED [ 81%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args8] PASSED [ 82%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args9] PASSED [ 82%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args10] PASSED [ 83%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args11] PASSED [ 84%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args12] PASSED [ 85%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args13] PASSED [ 85%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args14] PASSED [ 86%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args15] PASSED [ 87%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args16] PASSED [ 88%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args17] PASSED [ 88%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args18] PASSED [ 89%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args19] PASSED [ 90%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args20] PASSED [ 91%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args21] PASSED [ 91%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args22] PASSED [ 92%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args23] PASSED [ 93%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args24] PASSED [ 94%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args25] PASSED [ 94%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args26] PASSED [ 95%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args27] PASSED [ 96%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args28] PASSED [ 97%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args29] PASSED [ 97%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args30] PASSED [ 98%]
+tests_ai2/test_calc_ai2.py::test_total_score_result_always_between_0_and_100[args31] PASSED [ 99%]
+tests_ai2/test_calc_ai2.py::test_total_score_never_exceeds_100 FAILED    [100%]
+
+================================== FAILURES ===================================
+___________ test_total_score_above_max_raises[lab_above_40_by_0.01] ___________
+
+args = (5, 40.01, 5, 5, 15)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            pytest.param((10.01, 20, 5, 5, 15), id="attendance_above_10"),
+            pytest.param((5, 40.01, 5, 5, 15), id="lab_above_40_by_0.01"),
+            pytest.param((5, 20, 10.01, 5, 15), id="quiz1_above_10"),
+            pytest.param((5, 20, 5, 10.01, 15), id="quiz2_above_10"),
+            pytest.param((5, 20, 5, 5, 30.01), id="exam_above_30"),
+        ],
+    )
+    def test_total_score_above_max_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:244: Failed
+_________________ test_total_score_lab_41_raises_value_error __________________
+
+    def test_total_score_lab_41_raises_value_error():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:267: Failed
+______________ test_total_score_lab_over_spec_limit_raises[40.5] ______________
+
+lab = 40.5
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50])
+    def test_total_score_lab_over_spec_limit_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:274: Failed
+_______________ test_total_score_lab_over_spec_limit_raises[45] _______________
+
+lab = 45
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50])
+    def test_total_score_lab_over_spec_limit_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:274: Failed
+_______________ test_total_score_lab_over_spec_limit_raises[50] _______________
+
+lab = 50
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50])
+    def test_total_score_lab_over_spec_limit_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:274: Failed
+_____________________ test_total_score_never_exceeds_100 ______________________
+
+    def test_total_score_never_exceeds_100():
+        try:
+            result = total_score(10, 50, 10, 10, 30)
+        except ValueError:
+            return  # correct behavior per spec
+>       assert result <= 100, f"total_score returned {result}, which is above 100"
+E       AssertionError: total_score returned 110, which is above 100
+E       assert 110 <= 100
+
+tests_ai2\test_calc_ai2.py:296: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_above_max_raises[lab_above_40_by_0.01]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_41_raises_value_error
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[40.5]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[45]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[50]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_never_exceeds_100 - Asser...
+======================== 6 failed, 129 passed in 0.92s ========================

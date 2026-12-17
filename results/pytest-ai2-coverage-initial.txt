@@ -1,0 +1,102 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.5, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\User\Documents\lab13-autogen
+configfile: pyproject.toml
+plugins: hypothesis-6.170.36, platformdirs-4.15.1, cov-7.1.0
+collected 135 items
+
+tests_ai2\test_calc_ai2.py ............................................. [ 33%]
+............................................F........FFFF............... [ 86%]
+.................F                                                       [100%]
+
+================================== FAILURES ===================================
+___________ test_total_score_above_max_raises[lab_above_40_by_0.01] ___________
+
+args = (5, 40.01, 5, 5, 15)
+
+    @pytest.mark.parametrize(
+        "args",
+        [
+            pytest.param((10.01, 20, 5, 5, 15), id="attendance_above_10"),
+            pytest.param((5, 40.01, 5, 5, 15), id="lab_above_40_by_0.01"),
+            pytest.param((5, 20, 10.01, 5, 15), id="quiz1_above_10"),
+            pytest.param((5, 20, 5, 10.01, 15), id="quiz2_above_10"),
+            pytest.param((5, 20, 5, 5, 30.01), id="exam_above_30"),
+        ],
+    )
+    def test_total_score_above_max_raises(args):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:244: Failed
+_________________ test_total_score_lab_41_raises_value_error __________________
+
+    def test_total_score_lab_41_raises_value_error():
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:267: Failed
+______________ test_total_score_lab_over_spec_limit_raises[40.5] ______________
+
+lab = 40.5
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50])
+    def test_total_score_lab_over_spec_limit_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:274: Failed
+_______________ test_total_score_lab_over_spec_limit_raises[45] _______________
+
+lab = 45
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50])
+    def test_total_score_lab_over_spec_limit_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:274: Failed
+_______________ test_total_score_lab_over_spec_limit_raises[50] _______________
+
+lab = 50
+
+    @pytest.mark.parametrize("lab", [40.5, 45, 50])
+    def test_total_score_lab_over_spec_limit_raises(lab):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE <class 'ValueError'>
+
+tests_ai2\test_calc_ai2.py:274: Failed
+_____________________ test_total_score_never_exceeds_100 ______________________
+
+    def test_total_score_never_exceeds_100():
+        try:
+            result = total_score(10, 50, 10, 10, 30)
+        except ValueError:
+            return  # correct behavior per spec
+>       assert result <= 100, f"total_score returned {result}, which is above 100"
+E       AssertionError: total_score returned 110, which is above 100
+E       assert 110 <= 100
+
+tests_ai2\test_calc_ai2.py:296: AssertionError
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.13.5-final-0 _______________
+
+Name      Stmts   Miss Branch BrPart  Cover   Missing
+-----------------------------------------------------
+calc.py      39      0     30      0   100%
+-----------------------------------------------------
+TOTAL        39      0     30      0   100%
+Coverage JSON written to file results/cov-ai2-initial.json
+=========================== short test summary info ===========================
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_above_max_raises[lab_above_40_by_0.01]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_41_raises_value_error
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[40.5]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[45]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_lab_over_spec_limit_raises[50]
+FAILED tests_ai2/test_calc_ai2.py::test_total_score_never_exceeds_100 - Asser...
+======================== 6 failed, 129 passed in 0.89s ========================
